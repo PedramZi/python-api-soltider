@@ -3,5 +3,9 @@ from sun_data import SunData
 
 
 class SunApi(ApiBase):
-    def parse_data(self, data):
-        return SunData(data)
+    def getresults(self, data):
+        return SunData(
+            sunrise=data.get("sunrise"),
+            sunset=data.get("sunset"),
+            timezone=data.get("tzid")
+        )

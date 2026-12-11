@@ -1,5 +1,12 @@
 # Soltider med Python og API-er
 
+## Prosjektformål og begrunnelse
+
+Målet er å kunne finne dagens soltider ved å skrive inn et bynavn.
+Jeg valgte dette prosjektet fordi det viser hvordan to API-er kan brukes
+sammen. OpenWeather finner koordinatene til byen, og Sunrise-Sunset
+bruker koordinatene til å finne tidspunktet for soloppgang og solnedgang.
+
 ## Endringer
 
 ### videreutvikling av prosjektet
@@ -24,9 +31,12 @@ for Oslo, Kongsberg og Bergen.
 
 ## Hva programmet gjør
 
-Programmet henter koordinater og dagens soltider for Oslo, Kongsberg
-og Bergen. Det viser breddegrad, lengdegrad, dato, soloppgang,
-solnedgang, tidssone og dagens lengde i terminalen.
+Skriv inn en by i terminalen, for eksempel Bergen,NO. Programmet henter
+koordinater og dagens soltider for byen. Det viser breddegrad, lengdegrad,
+dato, soloppgang, solnedgang, tidssone og dagens lengde i terminalen.
+
+Hvis programmet ikke finner byen, får du en melding og kan prøve igjen.
+Trykk Enter uten å skrive noe for å avslutte.
 
 Programmet bruker to API-kilder:
 
@@ -73,7 +83,7 @@ Lim inn API-nøkkelen
 
 .\.venv\Scripts\python.exe main.py
 
-Programmet skriver resultatene for de tre byene til terminalen.
+Programmet skriver resultatene for byen du søker etter til terminalen.
 Soltidene vises i tidssonen som returneres av Sunrise-Sunset.
 
 ![Resultat](Resultat.png)

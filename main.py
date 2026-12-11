@@ -12,12 +12,14 @@ if not apikey:
     raise SystemExit("API-nøkkelen mangler i keyring.")
 
 
-# Byene vi skal hente koordinater for.
-cities = ["Oslo,NO", "Kongsberg,NO", "Bergen,NO"]
 base_url = "https://api.openweathermap.org/geo/1.0/direct"
 
 
-for city in cities:
+while True:
+    city = input("Skriv inn en by (Enter for å avslutte): ").strip()
+    if not city:
+        break
+
     args = {
         "q": city,
         "limit": 1,
@@ -25,7 +27,7 @@ for city in cities:
     }
 
     try:
-        locations = GeoApi().fetch(base_url, args)
+        locations = GeoApi().getrequest(base_url, args)
     except requests.RequestException:
         print(f"Kunne ikke hente koordinater for {city}.")
         continue
@@ -49,7 +51,7 @@ for city in cities:
     }
 
     try:
-        sol = SunApi().fetch(sun_url, sun_args)
+        sol = SunApi().getrequest(sun_url, sun_args)
     except (requests.RequestException, KeyError):
         print(f"Kunne ikke hente soltider for {city}.")
         continue
