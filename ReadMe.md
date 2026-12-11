@@ -86,4 +86,4 @@ Lim inn API-nøkkelen
 Programmet skriver resultatene for byen du søker etter til terminalen.
 Soltidene vises i tidssonen som returneres av Sunrise-Sunset.
 
-![Resultat](Resultat.png)
+![Resultat](Resultat_sluttversjon.png)
